@@ -1,6 +1,6 @@
 # NodeODX
 
-![CPU Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-docker.yml?branch=master&label=docker%20CPU) ![GPU Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-docker-gpu.yml?branch=master&label=docker%20GPU) ![Windows Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-windows.yml?branch=master&label=windows) ![Version](https://img.shields.io/github/v/release/WebODM/NodeODX) ![License](https://img.shields.io/github/license/WebODM/NodeODX) ![Contributors](https://img.shields.io/github/contributors/WebODM/NodeODX) ![Updated](https://img.shields.io/github/last-commit/WebODM/NodeODX)
+![CPU Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-docker.yml?branch=master&label=docker%20CPU) ![GPU Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-docker-gpu.yml?branch=master&label=docker%20GPU) ![Windows Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-windows.yml?branch=master&label=windows) ![macOS Build](https://img.shields.io/github/actions/workflow/status/WebODM/NodeODX/publish-macos.yml?branch=master&label=macOS) ![Version](https://img.shields.io/github/v/release/WebODM/NodeODX) ![License](https://img.shields.io/github/license/WebODM/NodeODX) ![Contributors](https://img.shields.io/github/contributors/WebODM/NodeODX) ![Updated](https://img.shields.io/github/last-commit/WebODM/NodeODX)
 
 > **📢 Now with upgraded AWS SDK!** [Read the announcement](https://webodm.org/blog/announcement/)
 
@@ -148,6 +148,17 @@ NodeODX can run as a self-contained executable on Windows without the need for a
 ```bash
 nodeodx.exe --odx_path c:\path\to\ODX
 ```
+
+### macOS Bundle
+
+NodeODX can also run on macOS (Apple Silicon) without installing Node.js (you still need [ODX](https://github.com/https://github.com/WebODM/ODX), which needs to be installed separately). You can download the latest `nodeodx-macos-arm64.tar.gz` bundle from the [releases](https://github.com/WebODM/NodeODX/releases) page. Then:
+
+```bash
+tar -xzf nodeodx-macos-arm64.tar.gz
+./nodeodx-macos-arm64/nodeodx --odx_path /path/to/ODX
+```
+
+The bundle includes the official Node.js runtime. Relative paths passed as arguments (e.g. `--config`) are resolved from the bundle's folder. Installing 7zip (`brew install p7zip`) is optional, but makes zipping results faster.
 
 ### Run it Natively
 

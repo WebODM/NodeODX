@@ -35,7 +35,8 @@ const storage = require('./libs/storage');
 
 const TaskManager = require('./libs/TaskManager');
 const odmInfo = require('./libs/odmInfo');
-const si = require('systeminformation');
+const memory = require('./libs/memory');
+const os = require('os');
 const S3 = require('./libs/S3');
 
 const auth = require('./libs/auth/factory').fromConfig(config);
@@ -754,12 +755,11 @@ app.get('/options', authCheck, (req, res) => {
  */
 app.get('/info', authCheck, (req, res) => {
     async.parallel({
-        cpu: cb => si.cpu(data => cb(null, data)),
-        mem: cb => si.mem(data => cb(null, data)),
+        mem: cb => memory.mem(data => cb(null, data)),
         engineVersion: odmInfo.getVersion,
         engine: odmInfo.getEngine
     }, (_, data) => {
-        const { cpu, mem, engineVersion, engine } = data;
+        const { mem, engineVersion, engine } = data;
 
         // For testing
         if (req.query._debugUnauthorized){
@@ -773,7 +773,7 @@ app.get('/info', authCheck, (req, res) => {
             taskQueueCount: taskManager.getQueueCount(),
             totalMemory: mem.total,
             availableMemory: mem.available,
-            cpuCores: cpu.cores,
+            cpuCores: os.cpus().length,
             maxImages: config.maxImages,
             maxParallelTasks: config.parallelQueueProcessing,
             engineVersion,
@@ -901,6 +901,11 @@ process.on('SIGTERM', gracefulShutdown);
 
 // listen for INT signal e.g. Ctrl-C
 process.on('SIGINT', gracefulShutdown);
+
+// Node >= 15 terminates the process on unhandled promise rejections, log them instead
+process.on('unhandledRejection', (reason, promise) => {
+    logger.warn('Unhandled Rejection at:', promise, 'reason:', reason);
+});
 
 // Startup
 if (config.test) {
