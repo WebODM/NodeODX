@@ -26,7 +26,7 @@ const path = require('path');
 const logger = require('./logger');
 const config = require('../config');
 const https = require('https');
-const si = require('systeminformation');
+const memory = require('./memory');
 
 let s3 = null;
 
@@ -79,7 +79,7 @@ module.exports = {
             s3.send(testCmd).then(() => {
                 logger.info("Connected to S3");
                 cb();
-            }).catch(err => {
+            }, err => {
                 cb(new Error(`Cannot connect to S3. Check your S3 configuration: ${err.message} (${err.Code || err.name})`));
             });
         }else cb();
@@ -100,7 +100,7 @@ module.exports = {
 
         // Get available memory, as on low-powered machines
         // we might not be able to upload many large chunks at once
-        si.mem(memory => {
+        memory.mem(mem => {
             let concurrency = 10; // Upload these many parts per file at the same time
             let progress = {};
 
@@ -108,13 +108,13 @@ module.exports = {
             let memoryRequirement = partSize * concurrency * PARALLEL_UPLOADS; // Conservative
 
             // Try reducing concurrency first
-            while(memoryRequirement > memory.available && concurrency > 1){
+            while(memoryRequirement > mem.available && concurrency > 1){
                 concurrency--;
                 memoryRequirement = partSize * concurrency * PARALLEL_UPLOADS;
             }
 
             // Try reducing partSize afterwards
-            while(memoryRequirement > memory.available && partSize > MIN_PART_SIZE){
+            while(memoryRequirement > mem.available && partSize > MIN_PART_SIZE){
                 partSize = Math.max(MIN_PART_SIZE, Math.floor(partSize * 0.80));
                 memoryRequirement = partSize * concurrency * PARALLEL_UPLOADS;
             }
@@ -158,7 +158,7 @@ module.exports = {
 
                 upload.done().then(() => {
                     done();
-                }).catch(err => {
+                }, err => {
                     logger.debug(err);
                     const msg = `Cannot upload file to S3: ${err.message} (${err.Code || err.name}), retrying... ${file.retries}`;
                     if (onOutput) onOutput(msg);
