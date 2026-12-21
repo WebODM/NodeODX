@@ -133,7 +133,7 @@ module.exports = {
             }
 
             let childProcess = spawn(pythonExe, [shQuote(path.join(__dirname, "..", "helpers", "odmOptionsToJson.py")),
-                    "--project-path", shQuote(config.odx_path), "bogusname"], { env, shell: true });
+                    "--project-path", shQuote(config.odx_path), "bogusname"], { env, shell: true, stdio: 'ignore' });
     
             // Cleanup on done
             let handleResult = (err, result) => {
