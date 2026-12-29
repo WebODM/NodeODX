@@ -46,7 +46,7 @@ module.exports = {
             const s3Config = {
                 endpoint: endpoint,
                 forcePathStyle: config.s3ForcePathStyle,
-                region: 'us-east-1',
+                region: config.s3Region,
             };
 
             // If we are not using IAM roles then we need to pass access key and secret key in our config
