@@ -49,6 +49,7 @@ Options:
 	--webhook <url>	Specify a POST URL endpoint to be invoked when a task completes processing (default: none)
 	--s3_endpoint <url>	Specify a S3 endpoint (for example, nyc3.digitaloceanspaces.com) to upload completed task results to. (default: do not upload to S3)
 	--s3_bucket <bucket>	Specify a S3 bucket name where to upload completed task results to. (default: none)
+	--s3_region <region>	S3 region of the bucket. (default: us-east-1)
 	--s3_access_key <key>	S3 access key, required if --s3_endpoint is set. (default: none)
 	--s3_force_path_style  Whether to force path style URLs for S3 objects. (default: false)
 	--s3_secret_key <secret>	S3 secret key, required if --s3_endpoint is set. (default: none) 
@@ -68,7 +69,7 @@ const allOpts = ["slice","help","config","odm_path","odx_path","log_level","port
 "cleanup_tasks_after","cleanup_uploads_after","test","test_skip_orthophotos",
 "test_skip_dems","test_drop_uploads","test_fail_tasks","test_seconds",
 "powercycle","token","max_images","webhook","s3_endpoint","s3_bucket",
-"s3_force_path_style","s3_access_key","s3_secret_key","s3_signature_version",
+"s3_force_path_style","s3_access_key","s3_secret_key","s3_region",
 "s3_acl","s3_upload_everything","s3_ignore_ssl","max_concurrency","max_runtime"];
 
 // Support for "-" or "_" style params syntax
@@ -136,6 +137,7 @@ config.maxImages = parseInt(argv.max_images || fromConfigFile("maxImages", "")) 
 config.webhook = argv.webhook || fromConfigFile("webhook", "");
 config.s3Endpoint = argv.s3_endpoint || fromConfigFile("s3Endpoint", "");
 config.s3Bucket = argv.s3_bucket || fromConfigFile("s3Bucket", "");
+config.s3Region = argv.s3_region || fromConfigFile("s3Region", "us-east-1");
 config.s3ForcePathStyle = argv.s3_force_path_style || fromConfigFile("s3ForcePathStyle", false);
 config.s3AccessKey = argv.s3_access_key || fromConfigFile("s3AccessKey", process.env.AWS_ACCESS_KEY_ID || "")
 config.s3SecretKey = argv.s3_secret_key || fromConfigFile("s3SecretKey", process.env.AWS_SECRET_ACCESS_KEY || "")
